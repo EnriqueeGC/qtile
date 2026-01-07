@@ -6,10 +6,13 @@
 
 from libqtile.config import Key
 from libqtile.lazy import lazy
-
+import os
 
 mod = "mod4"
 mod1 = "mod1"
+
+home = os.path.expanduser("~")
+vol_script = home + "./.config/qtile/scripts/volume.sh"
 
 keys = [Key(key[0], key[1], *key[2:]) for key in [
     # ------------ Window Configs ------------
@@ -65,6 +68,7 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
 
     # Terminal
     ([mod], "Return", lazy.spawn("kitty")),
+    ([mod], 't', lazy.spawn("warp-terminal")),
 
     # Redshift
     ([mod], "r", lazy.spawn("redshift -O 2400")),
@@ -91,6 +95,20 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     ([], "XF86AudioMute", lazy.spawn(
         "pactl set-sink-mute @DEFAULT_SINK@ toggle"
     )),
+
+    # Subir volumen
+    (
+        ["mod4"], 
+        "Page_Up", 
+        lazy.spawn("pactl set-sink-volume @DEFAULT_SINK@ +5%"),
+    ),
+
+    # Bajar volumen
+    (
+        ["mod4"],
+        "Page_Down",
+        lazy.spawn("pactl set-sink-volume @DEFAULT_SINK@ -5%"),
+    ),
 
     # Multimedia keys
     # Play/Pause

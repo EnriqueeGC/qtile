@@ -16,17 +16,17 @@ def is_caps_on():
 def execute_script():
     qtile.cmd_spawn("/home/enrique/.config/scripts/Power/power_menu.sh")
 
-def base(fg='text', bg='dark'): 
+def base(fg='text', bg='#00000080'): 
     return {
         'foreground': colors[fg],
-        'background': colors[bg]
+        # 'background': '#00000000'
     }
 
 def separator():
     return widget.Sep(**base(), linewidth=0, padding=5)
 
 
-def icon(fg='text', bg='dark', fontsize=16, text="?"):
+def icon(fg='text', bg='#00000080', fontsize=16, text="?"):
     return widget.TextBox(
         **base(fg, bg),
         fontsize=fontsize,
@@ -42,10 +42,20 @@ def powerline(fg="light", bg="dark"):
         padding=-0
     )
 
+def center_clock():
+    return widget.Clock(
+        format="%b %d, %I:%M %p",
+        font="UbuntuMono Nerd Font Bold",
+        fontsize=18,
+        foreground=colors['light'],
+        padding=8,
+    )
+    
 def workspaces(): 
     return [
         separator(),
         widget.GroupBox(
+            # background="#00000000",
             **base(fg='light'),
             font='Symbols Nerd Font',
             fontsize=20,
@@ -55,12 +65,12 @@ def workspaces():
             padding_x=5,
             borderwidth=1,
             active=colors['active'],
-            inactive=colors['inactive'],
+            inactive='#6C757D',#colors['inactive'],
             rounded=False,
             highlight_method='block',
             urgent_alert_method='block',
             urgent_border=colors['urgent'],
-            this_current_screen_border=colors['focus'],
+            this_current_screen_border='#6C757D',# colors['focus'],
             this_screen_border=colors['grey'],
             other_current_screen_border=colors['dark'],
             other_screen_border=colors['dark'],
@@ -91,17 +101,23 @@ primary_widgets = [
 
     separator(),
 
-    widget.WindowName(**base(fg='focus'), fontsize=16, padding=5, font='UbuntuMono Nerd Font Bold'),
+    
+    # widget.Pomodoro(),
+    # widget.WindowName(**base(fg='light'), fontsize=16, padding=5, font='UbuntuMono Nerd Font Bold'),
 
-    separator(),
+    widget.Spacer(expand=True),
+    
+    center_clock(),
+    
+    widget.Spacer(expand=True),
 
-    # widget.CurrentLayout(scale=0.65, background=colors['dark']),
+    # separator(),
 
     widget.CurrentLayout(
         font='UbuntuMono Nerd Font Bold',
         padding=5,
-        foreground= colors['focus'],#'#1ba2e6',
-        background=colors['dark']
+        foreground= '#ffffff', # colors['focus'],#'#1ba2e6',
+        # background='#00000000'
     ),
 
     separator(),
@@ -110,7 +126,7 @@ primary_widgets = [
     
     widget.CheckUpdates(
         font='UbuntuMono Nerd Font Bold',
-        background=colors['dark'],
+        # background=colors['dark'],
         colour_have_updates=colors['focus'],
         colour_no_updates=colors['light'],
         no_update_string='0',
@@ -121,54 +137,60 @@ primary_widgets = [
     separator(),
     
     widget.CPU(
-        format=' {load_percent:.0f}%',
+        format='󰻠 {load_percent:.0f}%',
         update_interval=1.0,  # Intervalo de actualización en segundos
-        background=colors['dark'], #1E293B
+        # background=colors['dark'], #1E293B
         foreground=colors['light']
     ),
 
     widget.Memory(
-        format=' 󰘚 {MemUsed:.0f}GB/{MemTotal:.0f}GB',
+        # format=' 󰘚 {MemUsed:.0f}GB/{MemTotal:.0f}GB',
+        # formato en porcentaje
+        format='   {MemPercent:.0f}%',
         measure_mem='G',  # Mostrar en MB
         update_interval=1.0,  # Intervalo de actualización en segundos
-        background=colors['dark'], #1E293B
         foreground=colors['light']
     ),
     separator(),
-    icon(bg="dark", fg='light', fontsize=17, text='󰃰 '), # Icon: nf-mdi-calendar_clock
-    widget.Clock(**base(bg='dark', fg='light'), format='%d/%m/%Y - %H:%M '),
+    # icon( fg='light', fontsize=17, text='󰃰 '), # Icon: nf-mdi-calendar_clock
+    # widget.Clock(**base( fg='light'), format='%d/%m/%Y - %H:%M '),
 
-    widget.Systray(background=colors['dark'], padding=5,),
-    
     widget.Volume(
-        background=colors['dark'],
+        #background=colors['dark'],
         foreground=colors['light'],
         limit_max_volume=True,
         emoji=False,
-        fmt=' {} ',
+        fmt='󰕾 {} ',
         step=2,
+        mouse_callbacks={
+            'Button3': lazy.spawn('pavucontrol')
+        },
     ),
 
+
+    # widget.Bluetooth(),
     #widget.KeyboardLayout(configured_keyboards=["us", "es"]),
     widget.KeyboardLayout(
     configured_keyboards=["us", "es"],
-    display_map={
-        "us": "US",
+    display_map={ "us": "US",
         "es": "ES",
     },
-    fmt="{}",
+    fmt="󰌓 {}",
+    
     ),
     
     widget.GenPollText(
     update_interval=0.1,
     markup=True,
-    func=lambda: '<span color="#ff0000">⬤</span>' if is_caps_on() else '<span color="#000000">⬤</span>',
-    fontsize=8,
+    func=lambda: '<span color="#ff0000">󰘲</span>' if is_caps_on() else '<span color="#000000"></span>',
+    fontsize=12,
     padding=1,
-    background=colors['dark'],
+   # background=colors['dark'],
     ),
 
     separator(),
+    widget.Systray(),
+
 ]
 
 secondary_widgets = [

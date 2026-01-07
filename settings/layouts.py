@@ -14,6 +14,7 @@ layout_conf_max = {
     'border_focus': colors['normal'][0],
     'border_width': 1,
     'margin': [2, 5, 2, 5], # Top, Right, Bottom, Lefth
+    'border_radius': 0,
 }
 
 layout_conf = {
@@ -27,7 +28,7 @@ layout_conf = {
     # MonadTall
     'single_margin': [2, 5, 2, 5],
     'single_border_width': 3,
-    # 'border_radius': 1,
+    'border_radius': 0,
 }
 
 layouts = [

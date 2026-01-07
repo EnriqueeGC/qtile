@@ -3,8 +3,9 @@
 # systray battery icon
 cbatticon -u 5 &
 # systray volume
-volumeicon &
+# volumeicon &
 # xprofile
+# pasystray &
 picom &
 nm-applet &
 udiskie -t &
@@ -18,7 +19,7 @@ brightnessctl set 10
 
 #Wallpaper
 #feh --bg-scale ~/.config/wallpapers/one_punch_man_purple_wallpaper.jpg
-feh --bg-scale ~/Downloads/486385-1920x1080-desktop-full-hd-blade-runner-2049-wallpaper-image.jpg 
+feh --bg-scale Pictures/Evening_Forests_Mountains_Firewatch_Campo_Santo_549147_1920x1080.jpg 
 
 # Screen Saver 
 xset s 3600 3600

@@ -1,0 +1,50 @@
+{
+    "dark": [
+        "#1a1b26",
+        "#1a1b26"
+    ],
+    "grey": [
+        "#a9b1d6",
+        "#a9b1d6"
+    ],
+    "light": [
+        "#ffffff",
+        "#ffffff"
+    ],
+    "text": [
+        "#ffffff",
+        "#ffffff"
+    ],
+    "focus": [
+        "#7aa2f7",
+        "#7aa2f7"
+    ],
+    "active": [
+        "#ffffff",
+        "#ffffff"
+    ],
+    "inactive": [
+        "#414868",
+        "#414868"
+    ],
+    "urgent": [
+        "#f7768e",
+        "#f7768e"
+    ],
+    "color1": [
+        "#bb9af7",
+        "#bb9af7"
+    ],
+    "color2": [
+        "#7dcfff",
+        "#7dcfff"
+    ],
+    "color3": [
+        "#b4f9f8",
+        "#b4f9f8"
+    ],
+    "color4": [
+        "#9ece6a",
+        "#9ece6a"
+    ]
+}
