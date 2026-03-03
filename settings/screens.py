@@ -1,8 +1,3 @@
-# Antonio Sarosi
-# https://youtube.com/c/antoniosarosi
-# https://github.com/antoniosarosi/dotfiles
-
-# Multimonitor support
 
 from libqtile.config import Screen
 from libqtile import bar, hook, qtile
@@ -11,7 +6,7 @@ from .widgets import primary_widgets, secondary_widgets
 import subprocess
 
 def status_bar(widgets):
-    return bar.Bar(widgets, 30, opacity=0.9,  background="#00000080")
+    return bar.Bar(widgets, 30, opacity=0.9,  background="#00000010")
 
 screens = [Screen(top=status_bar(primary_widgets))]
 

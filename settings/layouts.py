@@ -1,6 +1,3 @@
-# Antonio Sarosi
-# https://youtube.com/c/antoniosarosi
-# https://github.com/antoniosarosi/dotfiles
 
 from libqtile import layout
 from libqtile.config import Match
@@ -10,16 +7,15 @@ from .theme import colors
 #"#00BFFF"
 
 layout_conf_max = {
-    'border_normal': colors['focus'][0],
-    'border_focus': colors['normal'][0],
+    # 'border_normal': colors['focus'][0],
+    'border_focus': '880808', # colors['normal'][0],
     'border_width': 1,
     'margin': [2, 5, 2, 5], # Top, Right, Bottom, Lefth
-    'border_radius': 0,
 }
 
 layout_conf = {
-    'border_normal': colors['focus'][0],
-    'border_focus': colors['normal'][0],
+    #'border_normal': colors['focus'][0],
+    'border_focus': '#880808',#colors['normal'][0],
     'border_width': 1,
     'margin': 4,
     # bsp    
@@ -27,8 +23,7 @@ layout_conf = {
     'border_on_single': colors['focus'][0],
     # MonadTall
     'single_margin': [2, 5, 2, 5],
-    'single_border_width': 3,
-    'border_radius': 0,
+    'single_border_width': 1,
 }
 
 layouts = [

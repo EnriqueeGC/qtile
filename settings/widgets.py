@@ -1,11 +1,18 @@
-from libqtile import widget, qtile
-from .theme import colors
+# from qtile_extras import widget
+from libqtile import qtile, widget
 from libqtile.lazy import lazy
 from Xlib import X, display
 import subprocess
+import psutil
+import socket
 
+from .theme import colors
+
+from widgets.wifi import wifi_status
+from widgets.battery import battery_status, show_battery_notif
+from widgets.bluetooth import get_bt_status
 # Get the icons at https://www.nerdfonts.com/cheat-sheet (you need a Nerd Font)
-# Definimos una nueva paleta de colores para el widget Pomodoro
+
 def is_caps_on():
     try:
         xset_output = subprocess.check_output("xset q", shell=True).decode()
@@ -25,7 +32,6 @@ def base(fg='text', bg='#00000080'):
 def separator():
     return widget.Sep(**base(), linewidth=0, padding=5)
 
-
 def icon(fg='text', bg='#00000080', fontsize=16, text="?"):
     return widget.TextBox(
         **base(fg, bg),
@@ -44,7 +50,7 @@ def powerline(fg="light", bg="dark"):
 
 def center_clock():
     return widget.Clock(
-        format="%b %d, %I:%M %p",
+        format="%b %d %I:%M %p",
         font="UbuntuMono Nerd Font Bold",
         fontsize=18,
         foreground=colors['light'],
@@ -65,7 +71,7 @@ def workspaces():
             padding_x=5,
             borderwidth=1,
             active=colors['active'],
-            inactive='#6C757D',#colors['inactive'],
+            inactive= '#C4C7CC', # '#00000066',# '#6C757D',
             rounded=False,
             highlight_method='block',
             urgent_alert_method='block',
@@ -101,17 +107,11 @@ primary_widgets = [
 
     separator(),
 
-    
-    # widget.Pomodoro(),
-    # widget.WindowName(**base(fg='light'), fontsize=16, padding=5, font='UbuntuMono Nerd Font Bold'),
-
     widget.Spacer(expand=True),
     
     center_clock(),
     
     widget.Spacer(expand=True),
-
-    # separator(),
 
     widget.CurrentLayout(
         font='UbuntuMono Nerd Font Bold',
@@ -139,12 +139,10 @@ primary_widgets = [
     widget.CPU(
         format='󰻠 {load_percent:.0f}%',
         update_interval=1.0,  # Intervalo de actualización en segundos
-        # background=colors['dark'], #1E293B
         foreground=colors['light']
     ),
 
     widget.Memory(
-        # format=' 󰘚 {MemUsed:.0f}GB/{MemTotal:.0f}GB',
         # formato en porcentaje
         format='   {MemPercent:.0f}%',
         measure_mem='G',  # Mostrar en MB
@@ -152,8 +150,6 @@ primary_widgets = [
         foreground=colors['light']
     ),
     separator(),
-    # icon( fg='light', fontsize=17, text='󰃰 '), # Icon: nf-mdi-calendar_clock
-    # widget.Clock(**base( fg='light'), format='%d/%m/%Y - %H:%M '),
 
     widget.Volume(
         #background=colors['dark'],
@@ -167,29 +163,59 @@ primary_widgets = [
         },
     ),
 
-
-    # widget.Bluetooth(),
-    #widget.KeyboardLayout(configured_keyboards=["us", "es"]),
     widget.KeyboardLayout(
-    configured_keyboards=["us", "es"],
-    display_map={ "us": "US",
-        "es": "ES",
-    },
-    fmt="󰌓 {}",
-    
+        configured_keyboards=["us", "es"],
+        font='UbuntuMono Nerd Font Bold',
+        display_map={ 
+                    "us": "us",
+                    "es": "es", 
+                    },
+        fmt="{}",
     ),
     
     widget.GenPollText(
-    update_interval=0.1,
-    markup=True,
-    func=lambda: '<span color="#ff0000">󰘲</span>' if is_caps_on() else '<span color="#000000"></span>',
-    fontsize=12,
-    padding=1,
-   # background=colors['dark'],
-    ),
-
+        update_interval=0.1,
+        markup=True,
+        func=lambda: '<span color="#ff0000">󰁢 </span>' if is_caps_on() else '<span color="#000000"></span>',
+        fontsize=15,
+        padding=1,
+    ), 
     separator(),
-    widget.Systray(),
+
+    # widget.GenPollText(
+    #     func=get_bt_status,
+    #     font='Material Symbols Outlined',
+    #     fontsize=16,
+    #     update_interval=2, # Actualiza cada 2 segundos
+    #     mouse_callbacks={
+    #         'Button1': lazy.spawn('blueman-manager'),
+    #         'Button3': lazy.spawn('notify-send -t 3000 "Info del Sistema" "Bluetooth Manager"')
+    #     },
+    # ),
+
+    # widget.GenPollText(
+    #     font='Material Symbols Outlined',
+    #     update_interval=5,
+    #     func=wifi_status,
+    #     fontsize=16,
+    # ),
+
+    # widget.GenPollText(
+    #     font='Material Symbols Outlined',
+    #     func=battery_status,
+    #     update_interval=10,
+    #     fontsize=20,
+    #     weight=100,
+    #     markup=True,
+    #     mouse_callbacks={
+    #         'Button3': lazy.function(lambda qtile: show_battery_notif()),
+    #     },
+    # ),
+
+    widget.Systray(
+        icon_size=20,
+        # background='#0000001A',
+    ),
 
 ]
 

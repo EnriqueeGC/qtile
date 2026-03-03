@@ -1,9 +1,3 @@
-# Antonio Sarosi
-# https://youtube.com/c/antoniosarosi
-# https://github.com/antoniosarosi/dotfiles
-
-# Qtile keybindings
-
 from libqtile.config import Key
 from libqtile.lazy import lazy
 import os
@@ -44,7 +38,7 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     # Switch focus of monitors
     ([mod], "period", lazy.next_screen()),
     ([mod], "comma", lazy.prev_screen()),
-    ([mod], "space", lazy.layout.next()), #desc="Move window focus to other window"
+    ([mod1], "Tab", lazy.group.next_window()),
 
     # Restart Qtile
     ([mod, "control"], "r", lazy.restart()),
@@ -79,7 +73,7 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     ([mod, "shift"], "s", lazy.spawn("flameshot gui")),
 
     # KeyboardLayout
-    ([mod1], "Tab", lazy.spawn("/home/enrique/.config/scripts/toggle_keyboard_layout.sh")),
+    ([mod], "space", lazy.spawn("/home/enrique/.config/scripts/toggle_keyboard_layout.sh")),
 
     # ------------ Hardware Configs ------------
     # Power
@@ -120,8 +114,5 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
 
     # Brightness
     ([], "XF86MonBrightnessUp", lazy.spawn("brightnessctl set +10%")),
-    #([], "XF86MonBrightnessDown", lazy.spawn("brightnessctl set 9%-")),
-    #([], "XF86MonBrightnessDown", lazy.spawn("bash -c 'current=$(brightnessctl g); [ $current -gt 1 ] && brightnessctl set 9%- || brightnessctl set 10'")),
     ([], "XF86MonBrightnessDown", lazy.spawn("bash -c 'current=$(brightnessctl g); if [ $current -le 10 ]; then brightnessctl set 10; else brightnessctl set 9%-; fi'")),
-
 ]]
