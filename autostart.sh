@@ -7,11 +7,11 @@ cbatticon -u 5 &
 # xprofile
 # pasystray &
 picom &
-nm-applet &
+# nm-applet &
 # Disks
 udiskie -t &
 # Bluetooth
-blueman-applet &
+# blueman-applet &
 # Billo
 brightnessctl set 10
 

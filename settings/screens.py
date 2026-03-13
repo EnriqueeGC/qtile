@@ -6,7 +6,14 @@ from .widgets import primary_widgets, secondary_widgets
 import subprocess
 
 def status_bar(widgets):
-    return bar.Bar(widgets, 30, opacity=0.9,  background="#00000010")
+    return bar.Bar(
+        widgets, 
+        30, 
+        opacity=0.9,  
+        # background="#00000010"
+        background='#00000000',
+        margin=[5, 1, 2, 1], # top, right, bottom, left
+    )
 
 screens = [Screen(top=status_bar(primary_widgets))]
 

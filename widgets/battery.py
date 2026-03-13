@@ -1,23 +1,8 @@
 import os
-from libqtile import widget
 import subprocess
 
-def show_battery_notif():
-    percent = get_battery_percent()
-    charging = is_charging()
-    
-    if percent is None:
-        msg = "No se pudo detectar la batería."
-        title = "Error de Sistema"
-    else:
-        estado = "Cargando" if charging else "Descargando"
-        msg = f"Nivel: {percent}%\nEstado: {estado}"
-        title = "Estado de la Batería"
+# --- Lógica de obtención de datos ---
 
-    # Lanzar la notificación de Dunst
-    # Usamos -t 3000 para que dure 3 segundos, igual que tus otros widgets
-    subprocess.run(['notify-send', '-t', '3000', title, msg])
-    
 def get_battery_percent():
     try:
         with open("/sys/class/power_supply/BAT0/capacity") as f:
@@ -25,48 +10,52 @@ def get_battery_percent():
     except Exception:
         return None
 
-def is_charging():
+def get_raw_status():
     try:
         with open("/sys/class/power_supply/BAT0/status") as f:
-            return f.read().strip() == "Charging"
+            return f.read().strip()
     except Exception:
-        return False
-    
-def battery_icon(percent, charging):
+        return "Unknown"
+
+# --- Lógica de Iconos ---
+
+def battery_icon(percent, status):
     if percent is None:
         return "battery_android_question"
+    if status == "Charging":
+        return "battery_android_frame_bolt"
+    if status == "Not charging" or status == "Full":
+        return "battery_android_frame_shield"
+    if percent <= 20:
+        return "battery_android_alert"
+    return "battery_android_frame_5"
 
-    if charging:
-        if percent <= 20:
-            return "battery_android_frame_2"
-        elif percent <= 40:
-            return "battery_android_frame_4"
-        elif percent <= 75:
-            return "battery_android_frame_6"
-        else:
-            return "battery_android_frame_full"
-    else:
-        if percent <= 20:
-            return "battery_android_frame_2"
-        elif percent <= 40:
-            return "battery_android_frame_4"
-        elif percent <= 80:
-            return "battery_android_frame_6"
-        else:
-            return "battery_android_frame_full"
-        
-def battery_color(percent, charging):
-    if charging:
-        return "#50fa7b"  # verde
-
-    if percent is not None and percent <= 20:
-        return "#ff5555"  # rojo
-
-    return "#ffffff"      # blanco
+# --- Función Principal para Qtile ---
 
 def battery_status():
     percent = get_battery_percent()
-    charging = is_charging()
-    icon = battery_icon(percent, charging)
-    color = battery_color(percent, charging)
-    return f'<span foreground="{color}">{icon}</span>'
+    status = get_raw_status()
+    
+    icon = battery_icon(percent, status)
+    
+    if percent is None:
+        return f"{icon}  --"
+    
+    # Devolvemos un string plano: Icono + Espacio + Porcentaje
+    # Usamos un espacio simple o un espacio de ancho fijo si es necesario
+    return f"{icon} {percent}%"
+
+def show_battery_notif():
+    percent = get_battery_percent()
+    status = get_raw_status()
+    
+    if percent is None:
+        msg = "No se pudo detectar la batería."
+        title = "Error de Sistema"
+    else:
+        estado_dict = {"Charging": "Cargando", "Discharging": "Descargando", "Full": "Cargada", "Not charging": "Protegido"}
+        estado = estado_dict.get(status, status)
+        msg = f"Nivel: {percent}%\nEstado: {estado}"
+        title = "Estado de la Batería"
+
+    subprocess.run(['notify-send', '-t', '3000', title, msg])
