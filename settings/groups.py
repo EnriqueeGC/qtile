@@ -21,15 +21,15 @@ from .keys import mod, keys
 # nf-mdi-layers
 
 groups = [Group(i) for i in [
-    "   ", # nf-fa-firefox
-    "   ", # nf-dev-vscode
-    "   ", # nf-dev-terminal
-    "   ", # nf-fae-vim
-    "   ",  # nf-oct-git_merge
-    "   ", # nf-linux-docker
+    "", # nf-fa-firefox
+    "", # nf-dev-vscode
+    "", # nf-dev-terminal
+    "", # nf-fae-vim
+    "",  # nf-oct-git_merge
+    "", # nf-linux-docker
     # " 󰋩  ", #nf-md-image
-    "   ",  # nf-dev-notion
-    " 󰓇  ", # nf-md-spotify 
+    "",  # nf-dev-notion
+    "󰓇", # nf-md-spotify 
 ]]
 
 for i, group in enumerate(groups):

@@ -41,14 +41,14 @@ def has_internet(timeout=1):
 
 def wifi_icon_from_signal(signal):
     if signal is None:
-        return "wifi_off"
+        return "signal_wifi_off"
     if signal < 25:
-        return "wifi_1_bar"
+        return "network_wifi_1_bar"
     if signal < 50:
-        return "wifi_2_bar"
+        return "network_wifi_2_bar"
     if signal < 75:
-        return "wifi_3_bar"
-    return "wifi_4_bar" # O 'signal_wifi_4_bar' dependiendo de tu fuente
+        return "network_wifi"
+    return "signal_wifi_4_bar" # O 'signal_wifi_4_bar' dependiendo de tu fuente
 
 def wifi_status():
     # 1. Prioridad: ¿Estamos por LAN?

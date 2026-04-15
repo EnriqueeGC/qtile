@@ -2,6 +2,8 @@ from libqtile.config import Key
 from libqtile.lazy import lazy
 import os
 
+from widgets.caps_lock import notify_caps
+
 mod = "mod4"
 mod1 = "mod1"
 
@@ -65,7 +67,7 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     ([mod], 't', lazy.spawn("warp-terminal")),
 
     # Redshift
-    ([mod], "r", lazy.spawn("redshift -O 2400")),
+    # ([mod], "r", lazy.spawn("redshift -O 2400")),
     ([mod, "shift"], "r", lazy.spawn("redshift -x")),
 
     # Screenshot
@@ -75,19 +77,21 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     # KeyboardLayout
     ([mod], "space", lazy.spawn("/home/enrique/.config/scripts/toggle_keyboard_layout.sh")),
 
+    # Caps Lock
+    # ([], "Caps_Lock", lazy.function(notify_caps)),
     # ------------ Hardware Configs ------------
     # Power
     ([mod], "p", lazy.spawn("/home/enrique/.config/scripts/Power/power_menu.sh")),
 
     # Volume
     ([], "XF86AudioLowerVolume", lazy.spawn(
-        "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+        "volumectl -u down"
     )),
     ([], "XF86AudioRaiseVolume", lazy.spawn(
-        "pactl set-sink-volume @DEFAULT_SINK@ +5%"
+        "volumectl -u up"
     )),
     ([], "XF86AudioMute", lazy.spawn(
-        "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+        "volumectl -u toggle-mute"
     )),
 
     # Subir volumen
@@ -113,6 +117,6 @@ keys = [Key(key[0], key[1], *key[2:]) for key in [
     ([], "XF86AudioPrev", lazy.spawn("playerctl previous")),
 
     # Brightness
-    ([], "XF86MonBrightnessUp", lazy.spawn("brightnessctl set +10%")),
-    ([], "XF86MonBrightnessDown", lazy.spawn("bash -c 'current=$(brightnessctl g); if [ $current -le 10 ]; then brightnessctl set 10; else brightnessctl set 9%-; fi'")),
+    ([], "XF86MonBrightnessUp", lazy.spawn("brightnessctl set +10%")), # lightctl up
+    ([], "XF86MonBrightnessDown", lazy.spawn("bash -c 'current=$(brightnessctl g); if [ $current -le 10 ]; then brightnessctl set 10; else brightnessctl set 9%-; fi'")), # lightctl down
 ]]

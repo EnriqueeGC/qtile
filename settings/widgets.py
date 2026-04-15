@@ -66,10 +66,12 @@ def workspaces():
             **base(fg='light'),
             font='Symbols Nerd Font',
             fontsize=20,
-            margin_y=3,
-            margin_x=0,
-            padding_y=8,
-            padding_x=5,
+            # margin_y=3,
+            # margin_x=0,
+            margin=5,
+            # padding_y=8,
+            # padding_x=5,
+            padding=8,
             borderwidth=1,
             active=colors['active'],
             inactive= '#C4C7CC', # '#00000066',# '#6C757D',
@@ -114,7 +116,7 @@ primary_widgets = [
         foreground = '#159acb',
         **decoration_group(),
         mouse_callbacks={
-            # "Button1": execute_script
+            "Button1": execute_script
             #"Button1": lazy.spawn("notify-send 'Test Click'")
         },
     ),
@@ -255,10 +257,6 @@ primary_widgets = [
     #         margin=13,
     #         **decoration_group(),
     #     ),
-    widget.Systray(
-        
-        **decoration_group(),
-    ),
 ]
 
 secondary_widgets = [
