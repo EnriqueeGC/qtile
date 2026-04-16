@@ -1,18 +1,16 @@
-
 from libqtile.config import Screen
-from libqtile import bar, hook, qtile
+from libqtile import bar
 from libqtile.log_utils import logger
 from .widgets import primary_widgets, secondary_widgets
 import subprocess
 
 def status_bar(widgets):
     return bar.Bar(
-        widgets, 
-        30, 
-        opacity=0.9,  
-        # background="#00000010"
+        widgets,
+        30,
+        opacity=0.9,
         background='#00000000',
-        margin=[5, 1, 2, 1], # top, right, bottom, left
+        margin=[5, 1, 2, 1],
     )
 
 screens = [Screen(top=status_bar(primary_widgets))]

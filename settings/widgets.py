@@ -1,17 +1,13 @@
-# from qtile_extras import widget
-from libqtile import qtile# widget
-from libqtile.widget.base import PaddingMixin
+from libqtile import qtile
 from qtile_extras import widget
 from qtile_extras.widget.decorations import RectDecoration
 from libqtile.lazy import lazy
-from Xlib import X, display
 import subprocess
 
 from .theme import colors
 
 from widgets.wifi import wifi_status
 from widgets.bluetooth import get_bt_status
-from widgets.battery_tooltip import TooltipUPowerWidget
 
 def is_caps_on():
     try:
@@ -23,10 +19,9 @@ def is_caps_on():
 def execute_script():
     qtile.cmd_spawn("/home/enrique/.config/scripts/Power/power_menu.sh")
 
-def base(fg='text', bg='#00000080'): 
+def base(fg='text', bg='#00000080'):
     return {
         'foreground': colors[fg],
-        # 'background': '#00000000'
     }
 
 def separator():
@@ -43,7 +38,7 @@ def icon(fg='text', bg='#00000080', fontsize=16, text="?"):
 def powerline(fg="light", bg="dark"):
     return widget.TextBox(
         **base(fg, bg),
-        text="", # Icon: nf-oct-triangle_left
+        text="",
         fontsize=37,
         padding=-0
     )
@@ -57,29 +52,24 @@ def center_clock():
         padding=8,
         **decoration_group(),
     )
-    
-def workspaces(): 
+
+def workspaces():
     return [
         separator(),
         widget.GroupBox(
-            # background="#00000000",
             **base(fg='light'),
             font='Symbols Nerd Font',
             fontsize=20,
-            # margin_y=3,
-            # margin_x=0,
             margin=5,
-            # padding_y=8,
-            # padding_x=5,
             padding=8,
             borderwidth=1,
             active=colors['active'],
-            inactive= '#C4C7CC', # '#00000066',# '#6C757D',
+            inactive= '#C4C7CC',
             rounded=False,
             highlight_method='block',
             urgent_alert_method='block',
             urgent_border=colors['urgent'],
-            this_current_screen_border='#6C757D',# colors['focus'],
+            this_current_screen_border='#6C757D',
             this_screen_border=colors['grey'],
             other_current_screen_border=colors['dark'],
             other_screen_border=colors['dark'],
@@ -103,9 +93,8 @@ def decoration_group(**extra):
     return {'decorations': [RectDecoration(**base)]}
 
 primary_widgets = [
-    #separator(),
     widget.TextBox(
-        text='󰣇 ', 
+        text='󰣇 ',
         font='UbuntuMono Nerd Font',
         fontsize=30,
         margin_y=3,
@@ -117,7 +106,6 @@ primary_widgets = [
         **decoration_group(),
         mouse_callbacks={
             "Button1": execute_script
-            #"Button1": lazy.spawn("notify-send 'Test Click'")
         },
     ),
 
@@ -126,26 +114,23 @@ primary_widgets = [
     separator(),
 
     widget.Spacer(expand=True),
-    
+
     center_clock(),
-    
+
     widget.Spacer(expand=True),
 
     widget.CurrentLayout(
         font='UbuntuMono Nerd Font Bold',
         padding=15,
-        foreground= '#ffffff', # colors['focus'],#'#1ba2e6',
+        foreground= '#ffffff',
         **decoration_group(),
     ),
 
     separator(),
 
-    #    icon(bg="dark", fg='light', text=' '), # Icon: nf-fa-download
-    
     widget.CheckUpdates(
         font='UbuntuMono Nerd Font Bold',
-        # background=colors['dark'],
-        colour_have_updates='#FF3B5C', #colors['focus'],
+        colour_have_updates='#FF3B5C',
         colour_no_updates=colors['light'],
         no_update_string='󰇚 0',
         display_format='󰇚 {updates}',
@@ -155,24 +140,23 @@ primary_widgets = [
         **decoration_group()
     ),
     separator(),
-    
+
     widget.CPU(
         font='UbuntuMono Nerd Font Bold',
         format='CPU {load_percent:.0f}%',
-        update_interval=1.0,  # Intervalo de actualización en segundos
+        update_interval=1.0,
         foreground=colors['light'],
         padding=15,
         fontsize=16,
-        **decoration_group(), 
+        **decoration_group(),
     ),
 
     widget.Memory(
         font='UbuntuMono Nerd Font Bold',
-        # formato en porcentaje
         format='RAM {MemPercent:.0f}%',
-        measure_mem='G',  # Mostrar en MB
-        update_interval=1.0,  # Intervalo de actualización en segundos
-        foreground='#E6F1FF', # colors['light'],
+        measure_mem='G',
+        update_interval=1.0,
+        foreground='#E6F1FF',
         fontsize=16,
         padding=15,
         **decoration_group(),
@@ -195,29 +179,29 @@ primary_widgets = [
     widget.KeyboardLayout(
         configured_keyboards=["us", "es"],
         font='UbuntuMono Nerd Font Bold',
-        display_map={ 
+        display_map={
                     "us": "us",
-                    "es": "es", 
+                    "es": "es",
                     },
         fmt="{}",
         padding=12,
         **decoration_group(),
     ),
-    
+
     widget.GenPollText(
         update_interval=0.1,
         markup=True,
         func=lambda:'<span color="#ff0000">󰁢 </span>' if is_caps_on() else '<span color="#000000"></span>',
         fontsize=15,
         padding=1,
-    ), 
+    ),
 
     widget.GenPollText(
         func=get_bt_status,
         font='Material Symbols Outlined',
         fontsize=16,
         padding=5,
-        update_interval=2, # Actualiza cada 2 segundos
+        update_interval=2,
         mouse_callbacks={
         'Button1': lazy.spawn('blueman-manager'),
         'Button3': lazy.spawn('notify-send -t 3000 "Info del Sistema" "Bluetooth Manager"')
@@ -235,28 +219,19 @@ primary_widgets = [
     ),
 
     widget.StatusNotifier(
-        padding=5, 
+        padding=5,
         **decoration_group(group=True),
     ),
 
     widget.UPowerWidget(
         battery_name="BAT0",
-        border_charge_colour='#50fa7b', # Verde cuando carga
-        border_critical_colour='#ff5555', # Rojo en crítico
+        border_charge_colour='#50fa7b',
+        border_critical_colour='#ff5555',
         fill_critical='#ff5555',
         fill_low='#ff5555',
         margin=13,
         **decoration_group(),
     ),
-    # TooltipUPowerWidget(
-    #         battery_name="BAT0",
-    #         border_charge_colour='#50fa7b',
-    #         border_critical_colour='#ff5555',
-    #         fill_critical='#ff5555',
-    #         fill_low='#ff5555',
-    #         margin=13,
-    #         **decoration_group(),
-    #     ),
 ]
 
 secondary_widgets = [
@@ -274,7 +249,7 @@ secondary_widgets = [
 
     powerline('color2', 'color1'),
 
-    icon(bg="color2", fontsize=20, text='󰃰 '), # Icon: nf-mdi-calendar_clock
+    icon(bg="color2", fontsize=20, text='󰃰 '),
     widget.Clock(**base(bg='color2'), format='%d/%m/%Y - %H:%M '),
 
     powerline('dark', 'color2'),
